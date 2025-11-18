@@ -1,24 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+
+
+import { BrowserRouter as Router, useLocation } from "react-router-dom";
+import React from "react";
+import Layout from "./layout/Layout";
+
+import "./App.css";
+import AppRoutes from "./routes/AppRoutes";
+
+
+const AppWrapper = () => {
+  const location = useLocation();
+
+  
+  const noSidebarRoutes = ["/login", "/register"];
+  const token = localStorage.getItem("token");
+
+  const showLayout = token && !noSidebarRoutes.includes(location.pathname);
+
+  return (
+    <>
+      {showLayout ? (
+        <Layout>
+          <AppRoutes />
+        </Layout>
+      ) : (
+        <AppRoutes />
+      )}
+    </>
+  );
+};
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <AppWrapper />
+    </Router>
   );
 }
 
